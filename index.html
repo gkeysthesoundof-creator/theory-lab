@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Theory Lab · Week 2</title>
+<link rel="icon" href="badge.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141214;--paper:#fffdf8;--soft:#f4eee6;--mute:#4d4749;--red:#e10600;--yel:#ffd93d;--mint:#6fe3b8;--pink:#ff9ec9;--org:#ff9f43;--vio:#7b4dff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Montserrat,system-ui,-apple-system,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:3px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:5}
+header img{width:44px;height:44px;cursor:pointer}
+.brand{font-weight:900;font-size:20px;letter-spacing:-.02em;line-height:1;cursor:pointer}
+.brand small{display:block;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-top:4px}
+.score{margin-left:auto;font-weight:900;font-size:15px;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;background:var(--yel);box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:22px 16px 48px}
+footer{text-align:center;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:16px;border-top:3px solid var(--ink)}
+h1{font-weight:900;font-size:clamp(40px,9vw,72px);letter-spacing:-.035em;line-height:.92;margin:6px 0 12px}
+h1 .r,h2 .r{color:var(--red)}
+h2{font-weight:900;font-size:clamp(24px,5vw,36px);letter-spacing:-.02em;margin:6px 0 10px;line-height:1.08}
+h3{font-weight:900;font-size:18px;margin:0 0 10px}
+.eyebrow{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0}
+.lede{font-weight:600;font-size:17px;color:var(--mute);line-height:1.45;margin:0 0 18px;max-width:640px}
+.btn{font:inherit;font-weight:900;font-size:17px;border:3px solid var(--ink);border-radius:14px;padding:14px 20px;background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s,background .15s}
+.btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.sm{font-size:14px;padding:9px 14px;border-radius:11px;box-shadow:3px 3px 0 var(--ink)}
+.btn:disabled{cursor:default}
+.btn.right{background:var(--mint)}
+.btn.wrong{background:var(--pink)}
+.btn.dim{opacity:.45}
+.link{font:inherit;font-weight:800;font-size:14px;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:8px 0;margin-top:18px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:8px}
+.card{display:block;width:100%;border:3px solid var(--ink);border-radius:18px;padding:18px 18px 16px;box-shadow:5px 5px 0 var(--ink);background:var(--paper);text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.card.y{background:var(--yel)}.card.m{background:var(--mint)}.card.p{background:var(--pink)}.card.o{background:var(--org)}.card.v{background:var(--vio);color:#fff}
+.card .num{display:inline-block;font-weight:900;font-size:13px;border:3px solid currentColor;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.card .ct{font-weight:900;font-size:23px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.05}
+.card .cx{font-weight:600;font-size:15px;line-height:1.4;margin:0}
+.card .best{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:12px 0 0;opacity:.8}
+.start{border:3px solid var(--ink);border-radius:22px;padding:22px;background:var(--soft);box-shadow:6px 6px 0 var(--ink);margin-bottom:24px}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tip{font-weight:800;font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;background:var(--paper)}
+.progress{height:14px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--soft);margin:10px 0 18px}
+.progress>i{display:block;height:100%;background:var(--red);transition:width .3s}
+.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.light{border:3px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:900;font-size:15px;background:var(--soft);transition:background .1s,color .1s}
+.light.on{background:var(--red);color:#fff}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 8px}
+.answers .btn{font-size:19px;padding:18px 10px;min-height:72px}
+.answers .btn small{display:block;font-weight:700;font-size:13px;margin-top:4px;opacity:.8}
+.bigitem{display:inline-block;font-weight:900;font-size:clamp(34px,8vw,56px);letter-spacing:-.03em;border:3px solid var(--ink);border-radius:20px;padding:18px 28px;background:var(--yel);box-shadow:6px 6px 0 var(--ink);margin:10px 0 6px}
+.feedback{border:3px solid var(--ink);border-radius:16px;padding:14px 16px;font-weight:700;font-size:16px;line-height:1.45;margin:14px 0 16px}
+.feedback.good{background:var(--mint)}
+.feedback.bad{background:var(--pink)}
+.feedback b{font-weight:900}
+.result{text-align:center;padding:12px 0}
+.result .big{font-weight:900;font-size:clamp(56px,14vw,96px);letter-spacing:-.04em;line-height:1;margin:10px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.result .row{justify-content:center;margin-top:18px}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.panel{border:3px solid var(--ink);border-radius:18px;padding:16px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.panel.y{background:#fff6cf}.panel.m{background:#ddf8ee}.panel.p{background:#ffe5f1}
+.tog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tog .btn{font-size:15px;padding:11px 8px;box-shadow:3px 3px 0 var(--ink)}
+.tog .btn.on{background:var(--ink);color:#fff}
+label.fld{display:block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 6px}
+label.fld:first-of-type{margin-top:0}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+select{font:inherit;font-weight:800;font-size:16px;width:100%;padding:10px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink)}
+.promptline{border:3px dashed var(--ink);border-radius:14px;padding:14px 16px;font-weight:800;font-size:18px;background:var(--paper);margin:14px 0}
+.note{font-weight:600;font-size:14px;color:var(--mute);margin:8px 0 0}
+.pill{display:inline-block;font-weight:900;font-size:14px;border:3px solid var(--ink);border-radius:999px;padding:8px 16px;background:var(--yel)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;z-index:20}
+@media (max-width:480px){.answers .btn{font-size:17px}.score{font-size:13px;padding:5px 10px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="badge.png" alt="Prompt Haus Labs" id="homeLogo">
+  <div class="brand" id="homeBrand">Theory Lab<small>Week 2 · Practice</small></div>
+  <div class="score" id="score">0 pts</div>
+</header>
+<main id="app"></main>
+<footer>Prompt Haus Labs · High School Labs</footer>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const app = $('#app');
+
+/* ---------- data ---------- */
+const MAJ=[0,2,4,5,7,9,11], MIN=[0,2,3,5,7,8,10];
+const KEYS=['C','C sharp','D','E flat','E','F','F sharp','G','A flat','A','B flat','B'];
+const LAYERS=['rhythm','bass','chords','melody'];
+const LNAME={rhythm:'Rhythm',bass:'Bass',chords:'Chords',melody:'Melody'};
+const LTIP={
+  rhythm:'Rhythm is the drums and the pulse. What your head nods to.',
+  bass:'Bass is the low notes that hold the floor up.',
+  chords:'Chords are notes stacked together. They set the feeling.',
+  melody:'Melody is the part you hum or sing back.'
+};
+const PROGS=[[0,4,5,3],[0,5,3,4],[5,3,0,4],[0,3,4,4]];
+const n=null;
+const MELS=[
+  [4,n,n,4, n,n,5,n, 4,n,n,n, 2,n,n,n, 3,n,n,3, n,n,2,n, 1,n,n,n, n,n,n,n],
+  [0,n,2,n, 4,n,n,n, 5,n,4,n, 2,n,n,n, 3,n,2,n, 1,n,n,n, 0,n,n,n, n,n,n,n],
+  [7,n,n,n, 6,n,4,n, n,n,5,n, 4,n,n,n, 2,n,n,n, 3,n,4,n, 2,n,1,n, 0,n,n,n],
+  [n,n,4,n, 4,n,2,n, 4,n,5,n, 4,n,n,n, n,n,3,n, 3,n,1,n, 3,n,4,n, 2,n,n,n]
+];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function randSpec(o){return Object.assign({bpm:ri(90,104),root:ri(0,11),mode:rnd(['major','minor']),groove:rnd(['laid','bouncy']),prog:ri(0,PROGS.length-1),mel:ri(0,MELS.length-1),layers:{rhythm:1,bass:1,chords:1,melody:1},dyn:0},o||{});}
+const grooveWord=g=>g==='laid'?'laid-back':'bouncy, tight';
+
+/* ---------- storage (optional, never required) ---------- */
+const store={
+  get(k,d){try{const v=localStorage.getItem('tl2_'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem('tl2_'+k,JSON.stringify(v));}catch(e){}}
+};
+
+/* ---------- audio engine ---------- */
+let ctx=null, master=null, NB=null;
+function audio(){
+  if(!ctx){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    ctx=new AC();
+    master=ctx.createGain(); master.gain.value=0.75; master.connect(ctx.destination);
+  }
+  if(ctx.state==='suspended') ctx.resume();
+  return ctx;
+}
+function noise(){
+  if(!NB){NB=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  return NB;
+}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function env(g,t,a,peak,dur,rel){
+  peak=Math.max(peak,0.0002);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(peak,t+a);
+  const hold=Math.max(t+a+0.001,t+dur-rel);
+  g.gain.setValueAtTime(peak,hold);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+}
+function kick(d,t,v){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);
+  env(g,t,0.004,0.9*v,0.38,0.3);o.connect(g);g.connect(d);o.start(t);o.stop(t+0.42);
+}
+function snare(d,t,v){
+  const s=ctx.createBufferSource();s.buffer=noise();
+  const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1900;f.Q.value=0.8;
+  const g=ctx.createGain();env(g,t,0.002,0.55*v,0.2,0.18);
+  s.connect(f);f.connect(g);g.connect(d);s.start(t);s.stop(t+0.22);
+  const o=ctx.createOscillator(),g2=ctx.createGain();o.type='triangle';o.frequency.value=190;
+  env(g2,t,0.002,0.3*v,0.1,0.09);o.connect(g2);g2.connect(d);o.start(t);o.stop(t+0.12);
+}
+function hat(d,t,v){
+  const s=ctx.createBufferSource();s.buffer=noise();
+  const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=7000;
+  const g=ctx.createGain();env(g,t,0.001,v,0.05,0.045);
+  s.connect(f);f.connect(g);g.connect(d);s.start(t);s.stop(t+0.07);
+}
+function bassNote(d,t,m,dur,v){
+  const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  o.type='sawtooth';o.frequency.value=mtof(m);o2.type='sine';o2.frequency.value=mtof(m);
+  f.type='lowpass';f.frequency.value=420;f.Q.value=3;
+  env(g,t,0.008,0.22*v,dur,Math.min(0.08,dur*0.4));
+  o.connect(f);o2.connect(f);f.connect(g);g.connect(d);o.start(t);o2.start(t);o.stop(t+dur+0.02);o2.stop(t+dur+0.02);
+}
+function chord(d,t,ms,dur,v){
+  const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=1500;
+  const g=ctx.createGain();env(g,t,0.03,0.075*v,dur,Math.min(0.2,dur*0.4));
+  f.connect(g);g.connect(d);
+  ms.forEach(m=>{
+    const a=ctx.createOscillator(),b=ctx.createOscillator(),bg=ctx.createGain();
+    a.type='triangle';a.frequency.value=mtof(m);
+    b.type='sawtooth';b.frequency.value=mtof(m);b.detune.value=7;bg.gain.value=0.35;
+    a.connect(f);b.connect(bg);bg.connect(f);a.start(t);b.start(t);a.stop(t+dur+0.02);b.stop(t+dur+0.02);
+  });
+}
+function lead(d,t,m,dur,v){
+  const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain(),g2=ctx.createGain();
+  o.type='square';o.frequency.value=mtof(m);o2.type='triangle';o2.frequency.value=mtof(m);g2.gain.value=1.4;
+  f.type='lowpass';f.frequency.value=2400;
+  env(g,t,0.01,0.05*v,dur,Math.min(0.1,dur*0.4));
+  o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(d);o.start(t);o2.start(t);o.stop(t+dur+0.02);o2.stop(t+dur+0.02);
+}
+
+/* Schedules `bars` bars of the song spec starting at time t0. startBar lets loops continue the melody. */
+function schedule(spec,dest,t0,bars,mute,startBar){
+  bars=bars||2;startBar=startBar||0;
+  const step=60/spec.bpm/4, sc=spec.mode==='major'?MAJ:MIN;
+  let r=spec.root; if(r>6) r-=12;
+  const dm=(base,deg)=>base+r+sc[((deg%7)+7)%7]+12*Math.floor(deg/7);
+  const laid=spec.groove==='laid';
+  const on=l=>spec.layers[l]&&l!==mute;
+  const prog=PROGS[spec.prog], mel=MELS[spec.mel];
+  const PAT=[1,.35,.8,.3,.95,.4,.7,.25];
+  const dv=k=>spec.dyn?1-spec.dyn*(1-PAT[k%8]):1;
+  let hit=0;
+  for(let b=0;b<bars;b++){
+    for(let s=0;s<16;s++){
+      const i=(startBar+b)*16+s, local=b*16+s;
+      const t=t0+local*step+(laid&&s%2===1?step*0.3:0);
+      if(on('rhythm')){
+        const K=laid?[0,7,10]:[0,3,8,11];
+        if(K.indexOf(s)>-1) kick(dest,t,dv(hit++));
+        if(s===4||s===12) snare(dest,t,dv(hit++));
+        if(laid){ if(s%2===0) hat(dest,t,s%4===0?0.13:0.08); }
+        else hat(dest,t,s%4===0?0.13:(s%2?0.06:0.09));
+      }
+      const cd=prog[Math.floor(i/8)%4];
+      if(on('bass')){
+        const B=laid?{0:6,10:5}:{0:2,3:2,6:2,8:2,11:2,14:2};
+        if(B[s]!=null) bassNote(dest,t,dm(36,cd),B[s]*step*0.95,dv(hit+s));
+      }
+      if(on('chords')){
+        const ms=[dm(60,cd),dm(60,cd+2),dm(60,cd+4)];
+        if(laid){ if(i%8===0) chord(dest,t,ms,8*step*0.97,dv(i)); }
+        else if([0,3,6].indexOf(i%8)>-1) chord(dest,t,ms,1.6*step,dv(i));
+      }
+      if(on('melody')){
+        const md=mel[i%32];
+        if(md!=null){let L=1;while(L<4&&mel[(i+L)%32]==null)L++;lead(dest,t,dm(72,md),L*step*0.9,1);}
+      }
+    }
+  }
+  return bars*16*step;
+}
+
+let IMP=null;
+function impulse(){
+  if(IMP) return IMP;
+  const sec=2.6,len=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+  return IMP=b;
+}
+/* Builds an effect chain into `out`; returns its input node. */
+function fxChain(list,bpm,out){
+  const input=ctx.createGain(); let node=input;
+  (list||[]).forEach(fx=>{
+    if(fx==='eqThin'){const h=ctx.createBiquadFilter();h.type='highpass';h.frequency.value=650;h.Q.value=0.7;node.connect(h);node=h;}
+    if(fx==='eqDark'){const l=ctx.createBiquadFilter();l.type='lowpass';l.frequency.value=600;l.Q.value=0.7;node.connect(l);node=l;}
+    if(fx==='comp'){const c=ctx.createDynamicsCompressor();c.threshold.value=-26;c.knee.value=2;c.ratio.value=12;c.attack.value=0.002;c.release.value=0.12;const mk=ctx.createGain();mk.gain.value=5;node.connect(c);c.connect(mk);node=mk;}
+    if(fx==='reverb'){const cv=ctx.createConvolver();cv.buffer=impulse();const sum=ctx.createGain(),dry=ctx.createGain(),wet=ctx.createGain();dry.gain.value=0.7;wet.gain.value=0.85;node.connect(dry);node.connect(cv);cv.connect(wet);dry.connect(sum);wet.connect(sum);node=sum;}
+    if(fx==='delay'){const dl=ctx.createDelay(3);dl.delayTime.value=60/bpm*0.75;const fb=ctx.createGain();fb.gain.value=0.45;const wet=ctx.createGain();wet.gain.value=0.65;const sum=ctx.createGain();node.connect(sum);node.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(sum);node=sum;}
+  });
+  node.connect(out);
+  return input;
+}
+
+let session=null, loop=null;
+function stopAll(){
+  if(loop){clearInterval(loop.iv);loop=null;}
+  if(session){
+    const s=session; session=null;
+    s.timers.forEach(id=>clearTimeout(id));
+    try{s.out.gain.cancelScheduledValues(ctx.currentTime);s.out.gain.setTargetAtTime(0,ctx.currentTime,0.03);}catch(e){}
+    setTimeout(()=>{try{s.out.disconnect();}catch(e){}},400);
+    if(s.onStop) s.onStop();
+  }
+}
+function newSession(){stopAll();const g=ctx.createGain();g.connect(master);session={out:g,timers:[]};return session;}
+
+/* Plays parts in order. Each part: {spec,bars,mute,fx,label,gap}. light(label,on) drives the UI. */
+function playParts(parts,light,done){
+  audio();
+  const s=newSession();
+  s.onStop=()=>{light&&light(null,false);};
+  let t=ctx.currentTime+0.15;
+  parts.forEach(p=>{
+    const dest=fxChain(p.fx,p.spec.bpm,s.out);
+    const dur=schedule(p.spec,dest,t,p.bars||2,p.mute);
+    const a=(t-ctx.currentTime)*1000, b=a+dur*1000;
+    s.timers.push(setTimeout(()=>light&&light(p.label,true),a));
+    s.timers.push(setTimeout(()=>light&&light(p.label,false),b));
+    t+=dur+(p.gap==null?0.8:p.gap);
+  });
+  s.timers.push(setTimeout(()=>{done&&done();},(t-ctx.currentTime)*1000));
+}
+
+/* ---------- score + toast ---------- */
+let total=0;
+function addPts(p){total+=p;$('#score').textContent=total+' pts';}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800);}
+
+/* ---------- rounds ---------- */
+const ROUNDS={
+  layers:{
+    n:1,color:'y',title:'Name the Layer',blurb:'Rhythm, bass, chords, melody. Hear it, then name it.',
+    make(){
+      const kinds=shuffle(['solo','solo','solo','drop','drop','drop']);
+      let pool=shuffle(LAYERS.concat(shuffle(LAYERS).slice(0,2)));
+      return kinds.map((k,i)=>{
+        const L=pool[i], spec=randSpec({bpm:ri(100,112)});
+        const opts=LAYERS.map(x=>({id:x,label:LNAME[x]}));
+        if(k==='solo'){
+          const solo=Object.assign({},spec,{layers:{rhythm:0,bass:0,chords:0,melody:0}});solo.layers[L]=1;
+          return {prompt:'One layer, all alone. Which one is it?',opts,answer:L,
+            parts:[{spec:solo,label:'Listening',bars:2}],lights:['Listening'],
+            explain:LTIP[L]};
+        }
+        return {prompt:'All four layers play, then one drops out. Which one went missing?',opts,answer:L,
+          parts:[{spec,label:'All four',bars:2,gap:0},{spec,mute:L,label:'One drops out',bars:2}],lights:['All four','One drops out'],
+          explain:LNAME[L]+' dropped out. '+LTIP[L]};
+      });
+    }
+  },
+  swap:{
+    n:2,color:'m',title:'One Word Swap',blurb:'Hear A, then B. Only one theory word changed. Which one?',
+    make(){
+      const kinds=shuffle(['bpm','key','mode','groove'].concat(shuffle(['bpm','key','mode','groove']).slice(0,2)));
+      const opts=[{id:'bpm',label:'BPM',sub:'speed'},{id:'key',label:'Key',sub:'where notes live'},{id:'mode',label:'Major or minor',sub:'bright or dark'},{id:'groove',label:'Groove',sub:'how it feels'}];
+      return kinds.map(k=>{
+        const A=randSpec(), B=JSON.parse(JSON.stringify(A)); let explain='';
+        if(k==='bpm'){const slow=ri(74,84),fast=ri(124,136);const up=Math.random()<.5;A.bpm=up?slow:fast;B.bpm=up?fast:slow;
+          explain='BPM changed: how fast the beat moves. A was '+A.bpm+' BPM, B was '+B.bpm+' BPM.';}
+        if(k==='key'){B.root=(A.root+rnd([3,4,5,7,8,9]))%12;
+          explain='Key changed: where the notes live. A was in '+KEYS[A.root]+', B was in '+KEYS[B.root]+'. Same song, moved up or down.';}
+        if(k==='mode'){B.mode=A.mode==='major'?'minor':'major';
+          explain='Major or minor changed: bright or dark. A was '+A.mode+', B was '+B.mode+'.';}
+        if(k==='groove'){B.groove=A.groove==='laid'?'bouncy':'laid';
+          explain='Groove changed: how the rhythm feels. A was '+grooveWord(A.groove)+', B was '+grooveWord(B.groove)+'.';}
+        return {prompt:'Only ONE word changed between A and B. Which one?',opts,answer:k,
+          parts:[{spec:A,label:'A',bars:2,gap:1},{spec:B,label:'B',bars:2}],lights:['A','B'],explain};
+      });
+    }
+  },
+  sort:{
+    n:3,color:'p',title:'Make or Shape',blurb:'Instruments make sound. Effects shape it. Sort them fast.',
+    make(){
+      const core=[['Synth','inst','A synth makes sound with electronic waves.'],['Drum kit','inst','A drum kit makes the rhythm.'],['Piano','inst','A piano makes sound when keys are played.'],['Bass','inst','A bass makes the low notes.'],
+        ['Reverb','fx','Reverb shapes sound by adding space, like a big room.'],['Delay','fx','Delay shapes sound by adding echoes.'],['EQ','fx','EQ shapes sound by turning some frequencies up or down.'],['Compressor','fx','A compressor shapes sound by evening out the loud parts.']];
+      const extra=[['Guitar','inst','A guitar makes sound from strings.'],['Strings','inst','Strings make sound, like violins and cellos.'],['808','inst','An 808 makes the booming bass drum sound.'],['Your voice','inst','Your voice makes sound. It is an instrument.'],
+        ['Distortion','fx','Distortion shapes sound by making it gritty.'],['Auto-tune','fx','Auto-tune shapes a voice by snapping it to the right notes.'],['Chorus','fx','Chorus shapes sound by making it wider and thicker.']];
+      const items=shuffle(core.concat(shuffle(extra).slice(0,4)));
+      const opts=[{id:'inst',label:'Instrument',sub:'makes sound'},{id:'fx',label:'Effect',sub:'shapes sound'}];
+      return items.map(([name,a,why])=>({prompt:'Instrument or effect?',item:name,opts,answer:a,explain:why}));
+    }
+  },
+  fx:{
+    n:4,color:'o',title:'Hear the Effect',blurb:'Before, then after. Was it EQ, compression, reverb or delay?',
+    make(){
+      const kinds=shuffle(['eq','comp','reverb','delay'].concat(shuffle(['eq','comp','reverb','delay']).slice(0,2)));
+      const opts=[{id:'eq',label:'EQ',sub:'makes room'},{id:'comp',label:'Compression',sub:'evens it out'},{id:'reverb',label:'Reverb',sub:'adds space'},{id:'delay',label:'Delay',sub:'adds echoes'}];
+      return kinds.map(k=>{
+        const spec=randSpec({bpm:ri(92,104),dyn:0.6,layers:{rhythm:1,bass:1,chords:1,melody:k==='delay'||k==='reverb'?1:0}});
+        let fx=[],explain='';
+        if(k==='eq'){const thin=Math.random()<.5;fx=[thin?'eqThin':'eqDark'];
+          explain=thin?'EQ. The low end got turned down, so it sounds thinner. That is how you make room between the kick and the bass.':'EQ. The high end got turned down, so it sounds darker and more muffled.';}
+        if(k==='comp'){fx=['comp'];explain='Compression. The loud hits came down and the quiet ones came up, so the whole thing sits steady.';}
+        if(k==='reverb'){fx=['reverb'];explain='Reverb. It sounds like the room got bigger. The sound hangs in the air after each hit.';}
+        if(k==='delay'){fx=['delay'];explain='Delay. You hear echoes that repeat in time with the beat.';}
+        return {prompt:'Same beat, before and after. Which effect did the "after" get?',opts,answer:k,
+          parts:[{spec,label:'Before',bars:2,gap:1},{spec,fx,label:'After',bars:2}],lights:['Before','After'],explain};
+      });
+    }
+  }
+};
+
+/* ---------- screens ---------- */
+let R=null;
+function home(){
+  stopAll();R=null;
+  const best=k=>{const b=store.get('best_'+k,null);return b==null?'Not played yet':'Your best: '+b;};
+  const cards=Object.keys(ROUNDS).map(k=>{const c=ROUNDS[k];return '<button class="card '+c.color+'" data-go="'+k+'"><span class="num">Round '+c.n+'</span><p class="ct">'+c.title+'</p><p class="cx">'+c.blurb+'</p><p class="best">'+best(k)+'</p></button>';}).join('');
+  app.innerHTML=
+    '<div class="start"><p class="eyebrow">High School Labs · Week 2</p>'+
+    '<h1>Theory <span class="r">Lab</span></h1>'+
+    '<p class="lede">Train your ears on today\'s lesson: the four layers, the four theory words, instruments versus effects, and the effects that shape a mix.</p>'+
+    '<button class="btn red" id="sound">Turn on sound and test</button>'+
+    '<div class="tips"><span class="tip">Headphones help</span><span class="tip">Phone? Turn off silent mode</span><span class="tip">No sign-in, nothing saved online</span></div></div>'+
+    '<div class="menu">'+cards+
+    '<button class="card v" data-go="lab"><span class="num">Free play</span><p class="ct">Beat Lab</p><p class="cx">Change one word, hear it change. Then copy your prompt words.</p><p class="best">Practice any time</p></button></div>';
+  $('#sound').onclick=()=>{audio();playParts([{spec:randSpec({bpm:100}),bars:1,label:'test'}],null);toast('If you hear a beat, you are ready');};
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;k==='lab'?beatLab():startRound(k);});
+  window.scrollTo(0,0);
+}
+
+function startRound(k){
+  stopAll();
+  const c=ROUNDS[k];
+  R={k,c,qs:c.make(),i:0,right:0,streak:0};
+  question();
+}
+function question(){
+  stopAll();
+  const {c,qs,i}=R, q=qs[i], pct=Math.round(i/qs.length*100);
+  let h='<p class="eyebrow">Round '+c.n+' · '+c.title+' · '+(i+1)+' of '+qs.length+'</p>'+
+    '<div class="progress"><i style="width:'+pct+'%"></i></div>'+
+    '<h2>'+q.prompt+'</h2>';
+  if(q.item) h+='<div class="bigitem">'+q.item+'</div>';
+  if(q.parts){
+    h+='<div class="player"><button class="btn red" id="play">&#9654; Play</button>'+
+      q.lights.map(l=>'<span class="light" data-l="'+l+'">'+l+'</span>').join('')+'</div>';
+  }
+  h+='<div class="answers">'+q.opts.map(o=>'<button class="btn" data-a="'+o.id+'">'+o.label+(o.sub?'<small>'+o.sub+'</small>':'')+'</button>').join('')+'</div>'+
+    '<div id="fb"></div><div class="row"><button class="btn ink" id="next" style="display:none">'+(i+1<qs.length?'Next':'See my score')+'</button></div>'+
+    '<button class="link" id="menu">Back to menu</button>';
+  app.innerHTML=h;
+  const light=(label,on)=>{app.querySelectorAll('.light').forEach(el=>{if(label===null)el.classList.remove('on');else if(el.dataset.l===label)el.classList.toggle('on',on);});};
+  if(q.parts){
+    const pb=$('#play');
+    pb.onclick=()=>{pb.innerHTML='&#8635; Replay';playParts(q.parts,light);};
+  }
+  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a));
+  $('#next').onclick=()=>{R.i++;R.i<R.qs.length?question():results();};
+  $('#menu').onclick=home;
+  window.scrollTo(0,0);
+}
+function answer(a){
+  const q=R.qs[R.i]; if(q.done) return; q.done=true;
+  const ok=a===q.answer;
+  app.querySelectorAll('[data-a]').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.a===q.answer) b.classList.add('right');
+    else if(b.dataset.a===a) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  let pts=0,msg='';
+  if(ok){R.right++;R.streak++;pts=10;if(R.streak>=3){pts+=5;msg=' Streak of '+R.streak+': +5 bonus.';}}
+  else R.streak=0;
+  if(pts) addPts(pts);
+  const right=q.opts.find(o=>o.id===q.answer).label;
+  $('#fb').innerHTML='<div class="feedback '+(ok?'good':'bad')+'"><b>'+(ok?'Yes. ':'Not this time. The answer is '+right+'. ')+'</b>'+q.explain+(ok?msg:'')+(q.parts?' Tap Replay to hear it again.':'')+'</div>';
+  $('#next').style.display='';
+}
+function results(){
+  stopAll();
+  const {k,c,qs,right}=R, prev=store.get('best_'+k,null);
+  const best=prev==null?right+' of '+qs.length:(parseInt(prev,10)>=right?prev:right+' of '+qs.length);
+  store.set('best_'+k,best);
+  const ratio=right/qs.length;
+  const word=ratio===1?'Perfect ears.':ratio>=.67?'Locked in.':ratio>=.34?'Getting there.':'Keep listening.';
+  app.innerHTML='<div class="result"><p class="eyebrow">Round '+c.n+' · '+c.title+'</p>'+
+    '<div class="big">'+right+' / '+qs.length+'</div><h2>'+word+'</h2>'+
+    '<p class="lede" style="margin:0 auto">Every round makes new questions, so you can play it again and hear new sounds.</p>'+
+    '<div class="row"><button class="btn red" id="again">Play again</button><button class="btn" id="menu">Back to menu</button></div></div>';
+  $('#again').onclick=()=>startRound(k);
+  $('#menu').onclick=home;
+  window.scrollTo(0,0);
+}
+
+/* ---------- Beat Lab (free play) ---------- */
+const lab={bpm:90,root:0,mode:'major',groove:'laid',prog:0,mel:0,layers:{rhythm:1,bass:1,chords:1,melody:1},fx:{eq:0,comp:0,reverb:0,delay:0}};
+function labSpec(){return {bpm:lab.bpm,root:lab.root,mode:lab.mode,groove:lab.groove,prog:lab.prog,mel:lab.mel,layers:Object.assign({},lab.layers),dyn:0.3};}
+function labFx(){const f=[];if(lab.fx.eq)f.push('eqThin');if(lab.fx.comp)f.push('comp');if(lab.fx.reverb)f.push('reverb');if(lab.fx.delay)f.push('delay');return f;}
+function promptWords(){return lab.bpm+' BPM, in '+KEYS[lab.root]+', '+(lab.mode==='major'?'major, bright':'minor, moody')+', '+grooveWord(lab.groove)+' groove';}
+function startLoop(){
+  audio();
+  const s=newSession();
+  loop={s,next:ctx.currentTime+0.12,bar:0,fxKey:null,fxIn:null};
+  s.onStop=()=>{const b=$('#lp');if(b){b.innerHTML='&#9654; Play loop';b.classList.add('red');}};
+  const tick=()=>{
+    if(!loop) return;
+    while(ctx.currentTime>loop.next-0.35){
+      const f=labFx(),key=f.join(',')+'|'+lab.bpm;
+      if(key!==loop.fxKey){loop.fxIn=fxChain(f,lab.bpm,loop.s.out);loop.fxKey=key;}
+      loop.next+=schedule(labSpec(),loop.fxIn,loop.next,1,null,loop.bar);
+      loop.bar=(loop.bar+1)%2;
+    }
+  };
+  tick();loop.iv=setInterval(tick,50);
+}
+function beatLab(){
+  stopAll();R=null;
+  const tg=(grp,key,label,on)=>'<button class="btn'+(on?' on':'')+'" data-t="'+grp+'" data-k="'+key+'">'+label+'</button>';
+  app.innerHTML='<p class="eyebrow">Free play</p><h2>Beat <span class="r">Lab</span></h2>'+
+    '<p class="lede">Rule for today: change ONE thing at a time, then listen. Changes land at the top of the next bar.</p>'+
+    '<div class="row"><button class="btn red" id="lp">&#9654; Play loop</button><button class="btn" id="newsong">New song idea</button></div>'+
+    '<div class="promptline" id="pw"></div>'+
+    '<div class="row"><button class="btn sm" id="copy">Copy my prompt words</button><span class="note">Paste them into your AI music prompt.</span></div>'+
+    '<div class="lab">'+
+      '<div class="panel y"><h3>The four layers</h3><div class="tog">'+LAYERS.map(l=>tg('layer',l,LNAME[l],lab.layers[l])).join('')+'</div><p class="note">Turn layers off and on to hear what each one adds.</p></div>'+
+      '<div class="panel m"><h3>The four theory words</h3>'+
+        '<label class="fld" for="bpm">BPM: <span id="bpmv">'+lab.bpm+'</span></label><input type="range" id="bpm" min="60" max="160" step="1" value="'+lab.bpm+'">'+
+        '<label class="fld" for="key">Key</label><select id="key">'+KEYS.map((k,i)=>'<option value="'+i+'"'+(i===lab.root?' selected':'')+'>'+k+'</option>').join('')+'</select>'+
+        '<label class="fld">Major or minor</label><div class="tog">'+tg('mode','major','Major',lab.mode==='major')+tg('mode','minor','Minor',lab.mode==='minor')+'</div>'+
+        '<label class="fld">Groove</label><div class="tog">'+tg('groove','laid','Laid-back',lab.groove==='laid')+tg('groove','bouncy','Bouncy',lab.groove==='bouncy')+'</div></div>'+
+      '<div class="panel p"><h3>Shape it: effects</h3><div class="tog">'+tg('fx','eq','EQ',lab.fx.eq)+tg('fx','comp','Compression',lab.fx.comp)+tg('fx','reverb','Reverb',lab.fx.reverb)+tg('fx','delay','Delay',lab.fx.delay)+'</div><p class="note">Flip one on and off, like a bypass switch. Say what you hear.</p></div>'+
+    '</div><button class="link" id="menu">Back to menu</button>';
+  const upd=()=>{$('#pw').textContent=promptWords();};upd();
+  $('#lp').onclick=()=>{if(loop){stopAll();}else{startLoop();const b=$('#lp');b.innerHTML='&#9632; Stop';b.classList.remove('red');}};
+  $('#newsong').onclick=()=>{lab.prog=(lab.prog+1+ri(0,2))%PROGS.length;lab.mel=(lab.mel+1+ri(0,2))%MELS.length;toast('New chords and melody');};
+  $('#bpm').oninput=e=>{lab.bpm=+e.target.value;$('#bpmv').textContent=lab.bpm;upd();};
+  $('#key').onchange=e=>{lab.root=+e.target.value;upd();};
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+    const g=b.dataset.t,k=b.dataset.k;
+    if(g==='layer'){lab.layers[k]=lab.layers[k]?0:1;b.classList.toggle('on',!!lab.layers[k]);}
+    if(g==='fx'){lab.fx[k]=lab.fx[k]?0:1;b.classList.toggle('on',!!lab.fx[k]);}
+    if(g==='mode'||g==='groove'){lab[g]=k;app.querySelectorAll('[data-t="'+g+'"]').forEach(x=>x.classList.toggle('on',x.dataset.k===k));}
+    upd();
+  });
+  $('#copy').onclick=()=>{const t=promptWords();
+    try{navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast('Select the words and copy them'));}catch(e){toast('Select the words and copy them');}};
+  $('#menu').onclick=home;
+  window.scrollTo(0,0);
+}
+
+$('#homeLogo').onclick=home;$('#homeBrand').onclick=home;
+home();
+})();
+</script>
+</body>
+</html>
